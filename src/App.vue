@@ -4,9 +4,9 @@
       <div class="container d-flex justify-content-between align-items-center">
         <h1 class="h4 mb-0">Company To‑Do Board</h1>
         <div class="d-flex align-items-center gap-3">
-          <span class="text-secondary small d-none d-md-inline">
-            GMT+8 &middot; {{ nowFormatted }}
-          </span>
+         <span class="text-secondary small d-none d-md-inline time-display">
+  GMT+8 · {{ nowText }}
+</span>
           <button
             class="btn btn-sm btn-success ml-12"
             type="button"
@@ -39,22 +39,37 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import TaskBoard from './components/TaskBoard.vue';
 import TaskFormModal from './components/TaskFormModal.vue';
 import CompanyNews from './components/CompanyNews.vue';
 
 const showModal = ref(false);
 const editingTask = ref(null);
-const now = ref(new Date());
-let timerId;
 
-const nowFormatted = computed(() =>
-  now.value.toLocaleString('en-SG', {
-    timeZone: 'Asia/Singapore',
-    hour12: false
-  })
-);
+// 页面上显示的时间文本：始终是 YYYY-MM-DD HH:mm:ss
+const nowText = ref('');
+let timerId = null;
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+// 只用这个函数格式化时间，不调用任何 locale API
+function formatTime(d) {
+  const y = d.getFullYear();
+  const m = pad2(d.getMonth() + 1);
+  const day = pad2(d.getDate());
+  const hh = pad2(d.getHours());
+  const mm = pad2(d.getMinutes());
+  const ss = pad2(d.getSeconds());
+  return `${y}-${m}-${day} ${hh}:${mm}:${ss}`;
+}
+
+function tick() {
+  const now = new Date();
+  nowText.value = formatTime(now);
+}
 
 function openCreate() {
   editingTask.value = null;
@@ -71,14 +86,11 @@ function closeModal() {
 }
 
 onMounted(() => {
-  // 每秒更新一次时间，让头部显示的时间实时变化
-  timerId = setInterval(() => {
-    now.value = new Date();
-  }, 1000);
+  tick();                     // 先渲染一次
+  timerId = setInterval(tick, 1000); // 每秒更新
 });
 
 onBeforeUnmount(() => {
-  clearInterval(timerId);
+  if (timerId) clearInterval(timerId);
 });
 </script>
-
