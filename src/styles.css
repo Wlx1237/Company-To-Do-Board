@@ -1,0 +1,185 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #f3f4f6;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: linear-gradient(90deg, #111827, #1f2933);
+  color: #fff;
+  border-bottom: 3px solid #16a34a;
+}
+
+.app-header h1 {
+  letter-spacing: 0.03em;
+}
+
+.task-image-placeholder {
+  background: repeating-linear-gradient(
+      -45deg,
+      #e5e7eb,
+      #e5e7eb 8px,
+      #f3f4f6 8px,
+      #f3f4f6 16px
+    );
+  border-radius: 0.4rem;
+  width: 100%;
+  padding-top: 75%;
+}
+
+.task-column {
+  min-height: 220px;
+}
+
+.task-column h2 {
+  font-weight: 600;
+}
+
+.task-column .badge.bg-light {
+  border: 1px solid #e5e7eb;
+}
+
+.card.task-card {
+  border-radius: 0.6rem;
+  border: 1px solid #e5e7eb;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.btn-group-sm .btn {
+  min-width: 62px;
+}
+
+@media (min-width: 992px) {
+  .board-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1.3fr 1.3fr;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .board-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .board-layout {
+    display: block;
+  }
+
+  .app-header .h4 {
+    font-size: 1.05rem;
+  }
+}
+
+.company-news {
+  border-top: 1px solid #e5e7eb;
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.company-news .card {
+  border-radius: 0.6rem;
+}
+
+/* full-screen modal overlay for task form */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+/* inner modal panel style */
+.modal-overlay .modal-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+}
+
+.task-form-modal .form-label {
+  margin-bottom: 0.25rem;
+}
+
+.task-form-modal .form-control,
+.task-form-modal .form-select {
+  border-radius: 0.5rem;
+}
+.btn-primary{
+  background: #3d8bcd;
+  border: none;
+  height: 30px;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.ml-12{
+  margin-left: 12px;
+}
+.p20{
+  padding: 20px;
+}
+.mt10{
+  margin-bottom: 10px;
+}
+.btn-success{
+  background:#018801;
+  border: none;
+  height: 30px;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.btn-outline-primary{
+  background:#838386;
+  border: none;
+  height: 30px;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.btn-danger{
+  background:#e31300;
+  border: none;
+  height: 30px;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.pl{
+  position: relative;
+}
+.pab{
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  /* border-radius: 5px; */
+  /* border: none; */
+  cursor: pointer;
+}
+.btn-outline-secondary{
+  background:#e6a23c;
+  border: none;
+  height: 30px;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-right: 20px;
+}

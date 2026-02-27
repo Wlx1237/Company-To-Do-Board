@@ -1,0 +1,20 @@
+{
+  "news": [
+    {
+      "id": 1,
+      "title": "Quarterly Town Hall",
+      "body": "Join the leadership team this Friday at 4PM for updates on company goals and product roadmap."
+    },
+    {
+      "id": 2,
+      "title": "New Office Space",
+      "body": "Renovation of level 12 is now complete. Teams will start moving into the new collaboration areas next week."
+    },
+    {
+      "id": 3,
+      "title": "Security Reminder",
+      "body": "Remember to enable multi‑factor authentication on all work accounts and avoid sharing passwords."
+    }
+  ]
+}
+

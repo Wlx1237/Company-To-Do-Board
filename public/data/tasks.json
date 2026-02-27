@@ -1,0 +1,40 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Task 001",
+      "description": "Review the new marketing campaign brief and list open questions for the kickoff.",
+      "status": "todo",
+      "createdAt": "2026-02-01T02:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Task 002",
+      "description": "Prepare mock‑ups for the updated dashboard layout following design guidelines.",
+      "status": "todo",
+      "createdAt": "2026-02-02T03:15:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "Task 003",
+      "description": "Draft copy for the internal newsletter and share it with stakeholders.",
+      "status": "in-progress",
+      "createdAt": "2026-02-03T05:30:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "Task 004",
+      "description": "Refine the analytics report based on feedback from last week’s review.",
+      "status": "in-progress",
+      "createdAt": "2026-02-04T06:45:00.000Z"
+    },
+    {
+      "id": 5,
+      "title": "Task 005",
+      "description": "Close out the previous sprint by archiving completed tickets.",
+      "status": "done",
+      "createdAt": "2026-02-05T08:00:00.000Z"
+    }
+  ]
+}
+
